@@ -5,17 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Decarrerita - Panel de Cliente</title>
 
-    
-    <!-- ========================================== -->
-    <!-- AQUÍ EMPIEZA EL CSS                        -->
-    <!-- ========================================== -->
     <style>
         /* Reseteo básico y tipografía */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: "Pixelify Sans", sans-serif;
+            font-optical-sizing: auto;
         }
 
         body {
@@ -25,13 +22,12 @@
 
         /* Barra de Navegación (Navbar) */
         .navbar {
-            background-color: #1a252f; /* Azul oscuro elegante */
-            color: white;
+            background-color: #f4f6f9; /* Azul oscuro elegante */
+            color: rgb(0, 0, 0);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
         .nav-brand {
@@ -43,13 +39,6 @@
             display: flex;
             align-items: center;
             gap: 15px;
-        }
-
-        /* Contenedor Principal y Grid */
-        .dashboard-container {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1rem;
         }
 
         .dashboard-grid {
@@ -65,69 +54,8 @@
             }
         }
 
-        /* Tarjetas (Cards) */
-        .card {
-            background-color: white;
-            border-radius: 8px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            margin-bottom: 1.5rem;
-        }
-
-        .card h3 {
-            margin-bottom: 1rem;
-            color: #2c3e50;
-            border-bottom: 2px solid #ecf0f1;
-            padding-bottom: 0.5rem;
-        }
-
-        .balance-card {
-            text-align: center;
-            background: linear-gradient(135deg, #3498db, #2980b9);
-            color: white;
-        }
-
-        .balance-card h2 {
-            font-size: 1.2rem;
-            font-weight: normal;
-            margin-bottom: 0.5rem;
-        }
-
-        .balance-amount {
-            font-size: 2.5rem;
-            font-weight: bold;
-        }
-
-        /* Formularios y Botones */
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
-
-        .form-group input, 
-        .form-group select {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus, 
-        .form-group select:focus {
-            outline: none;
-            border-color: #3498db;
-        }
-
         /* Estilos de botones */
-        .btn-primary, .btn-secondary, .btn-logout {
+        .btn-logout {
             padding: 0.75rem 1.5rem;
             border: none;
             border-radius: 5px;
@@ -138,167 +66,122 @@
             transition: background-color 0.3s;
         }
 
-        .btn-primary {
-            background-color: #2ecc71; /* Verde para acción principal */
-            color: white;
+        .btn-travel{
+            border: none;
+            font-size: large;
+            cursor: pointer;
+            width: 125px;
+            height: 50px;
+            border-radius: 5px;
+            background-color: #48ff00;
         }
-        .btn-primary:hover { background-color: #27ae60; }
-
-        .btn-secondary {
-            background-color: #3498db; /* Azul para recargas */
-            color: white;
-        }
-        .btn-secondary:hover { background-color: #2980b9; }
+        .btn-travel:hover { background-color: #ffffff; }
 
         .btn-logout {
-            background-color: #e74c3c;
+            background-color: #303030;
             color: white;
             width: auto;
             padding: 0.5rem 1rem;
         }
         .btn-logout:hover { background-color: #c0392b; }
 
-        /* Tabla de Historial */
-        .table-responsive {
-            overflow-x: auto;
+        .dashboard-container{
+            margin: 0;
+            padding: 25px;
+            display: grid;
+            /* Crea 2 columnas: la primera toma el espacio sobrante (1fr) y la segunda 300px */
+            grid-template-columns: 1fr 300px; 
+            gap: 20px; /* Espacio uniforme entre las tarjetas */
+            width: 100%; 
         }
 
-        .history-table {
+        .welcome-card{
+            /*background-color: #636363;
+            height: 600px;
+            width: 1000px;
+            border-radius: 10px;*/
+
+            background-color: #0044ff;
+            font-size: large;
+            height: 85vh;
+            padding: 50px;
+            width: 100%; /* Ocupa todo el ancho de su columna */
+            border-radius: 10px;
+        }
+
+        .content-welcome{
+            color: white;
+            
+        }
+
+        .content-wallet{
+            color: white;
+            
+        }
+
+        .wallet-card{
+            /* background-color: #343435;
+            height: 600px;
+            width: 300px;
+            border-radius: 10px; */
+
+            background-color: #343435;
+            height: 85vh;
+            width: 100%; /* Ocupa todo el ancho de sus 300px */
+            border-radius: 10px;
+        }
+
+        .map{
+            /* background-color: aquamarine;
+            height: 600px;
+            width: 1000px;
+            border-radius: 10px; */
+
+            background-color: rgb(13, 228, 95);
+            height: 94vh;
             width: 100%;
-            border-collapse: collapse;
+            border-radius: 10px;
+            /* Hace que el mapa abarque desde la primera hasta la última columna */
+            grid-column: 1 / -1; 
         }
 
-        .history-table th, 
-        .history-table td {
-            padding: 0.75rem;
-            text-align: left;
-            border-bottom: 1px solid #ecf0f1;
-        }
 
-        .history-table th {
-            background-color: #f8f9fa;
-            color: #7f8c8d;
-            font-size: 0.9rem;
-        }
-
-        .text-success {
-            color: #27ae60;
-            font-weight: bold;
-        }
         </style>
     <!-- ========================================== -->
     <!-- AQUÍ TERMINA EL CSS                        -->
     <!-- ========================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Playwrite+DE+LA+Guides&display=swap" rel="stylesheet">
+
     <script src="/js/logout.js" defer></script>
 </head>
 <body>
 
     <!-- Barra de Navegación -->
     <nav class="navbar">
-        <div class="nav-brand">🚗 Decarrerita</div>
+        <div class="nav-brand">Decarreritas</div>
         <div class="nav-user">
-            <span>Hola, <strong>Cliente</strong></span>
-            <button type="click" class="btn-logout">Cerrar Sesión</button>
+            <button type="click" class="btn-logout">Logout</button>
         </div>
     </nav>
 
     <!-- Contenedor Principal del Dashboard -->
     <main class="dashboard-container">
-        
-        <!-- Tarjeta del Saldo -->
-        <section class="card balance-card">
-            <h2>Tu Saldo Actual</h2>
-            <div class="balance-amount">$ 25.50</div>
-        </section>
-
-        <!-- Cuadrícula para Formularios e Historial -->
-        <div class="dashboard-grid">
-            
-            <!-- Columna Izquierda: Acciones -->
-            <div class="actions-column">
-                
-                <!-- Tarjeta: Solicitar Traslado -->
-                <div class="card">
-                    <h3>📍 Solicitar Traslado</h3>
-                    <form id="form-traslado">
-                        <div class="form-group">
-                            <label for="punto-a">Punto de Origen (A):</label>
-                            <input type="text" id="punto-a" placeholder="Ej: C.C. Orinokia" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="punto-b">Punto de Destino (B):</label>
-                            <input type="text" id="punto-b" placeholder="Ej: Alta Vista" required>
-                        </div>
-                        <button type="submit" class="btn-primary">Buscar Chofer</button>
-                    </form>
-                </div>
-
-                <!-- Tarjeta: Recargar Saldo -->
-                <div class="card">
-                    <h3>💳 Recargar Saldo</h3>
-                    <form id="form-recarga">
-                        <div class="form-group">
-                            <label for="banco">Banco de Origen:</label>
-                            <select id="banco" required>
-                                <option value="">Seleccione un banco...</option>
-                                <option value="banesco">Banesco</option>
-                                <option value="mercantil">Mercantil</option>
-                                <option value="provincial">Provincial</option>
-                                <option value="bdv">Banco de Venezuela</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="referencia">Nro. de Referencia:</label>
-                            <input type="text" id="referencia" placeholder="Últimos 6 dígitos" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="monto">Monto a Recargar:</label>
-                            <input type="number" id="monto" step="0.01" placeholder="Ej: 10.00" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="fecha-recarga">Fecha de Transferencia:</label>
-                            <input type="date" id="fecha-recarga" required>
-                        </div>
-                        <button type="submit" class="btn-secondary">Registrar Recarga</button>
-                    </form>
-                </div>
-
+        <div class="welcome-card">
+            <div class="content-welcome">
+                <h1>Welcome Ricardo 🙌</h1><br>
+                <h2>Where are we going today?</h2><br>
+                <button type="click" class="btn-travel" >Travel</button>
             </div>
-
-            <!-- Columna Derecha: Historial -->
-            <div class="history-column">
-                <div class="card">
-                    <h3>🕒 Historial de Recargas</h3>
-                    <div class="table-responsive">
-                        <table class="history-table">
-                            <thead>
-                                <tr>
-                                    <th>Fecha</th>
-                                    <th>Banco</th>
-                                    <th>Ref</th>
-                                    <th>Monto</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- Datos de ejemplo estáticos -->
-                                <tr>
-                                    <td>20/07/2026</td>
-                                    <td>Banesco</td>
-                                    <td>458963</td>
-                                    <td class="text-success">+$15.00</td>
-                                </tr>
-                                <tr>
-                                    <td>15/07/2026</td>
-                                    <td>Mercantil</td>
-                                    <td>125478</td>
-                                    <td class="text-success">+$20.00</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+        </div>        
+        <div class="wallet-card">
+            <div class="content-wallet">
+                <h2>Wallet</h2>
             </div>
         </div>
+        <div class="map"></div>
     </main>
 
 </body>
